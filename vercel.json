@@ -13,14 +13,14 @@
       }
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "Backend/server.js"
+      "source": "/api/(.*)",
+      "destination": "/Backend/server.js"
     },
     {
-      "src": "/(.*)",
-      "dest": "/Frontend/build/$1"
+      "source": "/((?!api/).*)",
+      "destination": "/Frontend/build/index.html"
     }
   ]
 }
