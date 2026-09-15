@@ -16,7 +16,8 @@ export default function Signup({ setUser }) {
       setUser(res.data.user);
       navigate('/cars');
     } catch (err) {
-      alert(err.response?.data?.message || 'Registration failure');
+      // alert(err.response?.data?.message || 'Registration failure');
+      alert(err.response?.data?.message);
     }
   };
 
