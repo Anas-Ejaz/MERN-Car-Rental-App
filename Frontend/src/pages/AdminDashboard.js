@@ -59,7 +59,7 @@ function ManageCars() {
 
   const fetchCars = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/cars');
+      const res = await axios.get('https://carrent-backend.vercel.app/api/cars');
       setCars(res.data);
     } catch (err) {
       alert('Error fetching car configurations from database logs.');
@@ -101,7 +101,7 @@ function ManageCars() {
 
     try {
       if (editingCarId) {
-        await axios.put(`http://localhost:5000/api/cars/${editingCarId}`, formData, {
+        await axios.put(`https://carrent-backend.vercel.app/api/cars/${editingCarId}`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data',
             'Authorization': `Bearer ${token}`
@@ -109,7 +109,7 @@ function ManageCars() {
         });
         alert('Car Asset Updated Successfully');
       } else {
-        await axios.post('http://localhost:5000/api/cars', formData, { 
+        await axios.post('https://carrent-backend.vercel.app/api/cars', formData, { 
           headers: { 
             'Content-Type': 'multipart/form-data',
             'Authorization': `Bearer ${token}`
@@ -128,7 +128,7 @@ function ManageCars() {
     const token = localStorage.getItem('token');
     const nextStatus = currentStatus === 'available' ? 'appointed' : 'available';
     try {
-      await axios.put(`http://localhost:5000/api/cars/${id}`, { status: nextStatus }, {
+      await axios.put(`https://carrent-backend.vercel.app/api/cars/${id}`, { status: nextStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchCars();
@@ -141,7 +141,7 @@ function ManageCars() {
     const token = localStorage.getItem('token');
     if (window.confirm('Confirm fleet asset termination sequence?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/cars/${id}`, {
+        await axios.delete(`https://carrent-backend.vercel.app/api/cars/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         fetchCars();
@@ -257,7 +257,7 @@ function CustomersDirectory() {
 
   const fetchCustomers = () => {
     const token = localStorage.getItem('token');
-    axios.get('http://localhost:5000/api/auth/users', {
+    axios.get('https://carrent-backend.vercel.app/api/auth/users', {
       headers: { Authorization: `Bearer ${token}` }
     })
     .then(res => {
@@ -295,12 +295,12 @@ function CustomersDirectory() {
 
     try {
       if (editingUserId) {
-        await axios.put(`http://localhost:5000/api/auth/users/${editingUserId}`, payload, {
+        await axios.put(`https://carrent-backend.vercel.app/api/auth/users/${editingUserId}`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         });
         alert('User Account Updated Successfully!');
       } else {
-        const response = await axios.post('http://localhost:5000/api/auth/admin/create-user', payload, {
+        const response = await axios.post('https://carrent-backend.vercel.app/api/auth/admin/create-user', payload, {
           headers: { Authorization: `Bearer ${token}` }
         });
         alert(response.data.message || 'User Provisioned Successfully!');
@@ -318,7 +318,7 @@ function CustomersDirectory() {
     const token = localStorage.getItem('token');
     if (window.confirm('Are you completely sure you want to permanently delete this user account?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/auth/users/${id}`, {
+        await axios.delete(`https://carrent-backend.vercel.app/api/auth/users/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         alert('User account dropped from systems ledger.');

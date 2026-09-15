@@ -31,7 +31,7 @@ export default function Home({ user }) {
   const fetchLiveFleet = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/cars');
+      const res = await axios.get('https://carrent-backend.vercel.app/api/cars');
       if (res.data && res.data.length > 0) {
         setCars(res.data);
       } else {
@@ -65,7 +65,7 @@ export default function Home({ user }) {
 
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/bookings/book', {
+      await axios.post('https://carrent-backend.vercel.app/api/bookings/book', {
         carId: selectedCar._id,
         startDate: bookingForm.startDate,
         endDate: bookingForm.endDate

@@ -11,7 +11,7 @@ export default function CustomerDashboard() {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/auth/profile', {
+      const res = await axios.get('https://carrent-backend.vercel.app/api/auth/profile', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProfile(res.data);
@@ -26,7 +26,7 @@ export default function CustomerDashboard() {
         const token = localStorage.getItem('token');
         console.log("Attempting cancellation for Car ID:", carId);
 
-        const response = await axios.post('http://localhost:5000/api/bookings/cancel', 
+        const response = await axios.post('https://carrent-backend.vercel.app/api/bookings/cancel', 
           { carId: carId },
           { headers: { Authorization: `Bearer ${token}` } }
         );

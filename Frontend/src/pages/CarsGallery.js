@@ -19,7 +19,7 @@ export default function CarsGallery({ user }) {
 
   const fetchCars = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/cars');
+      const res = await axios.get('https://carrent-backend.vercel.app/api/cars');
       setCars(res.data);
     } catch (err) {
       alert('Error connecting to fleet data channels.');
@@ -56,7 +56,7 @@ export default function CarsGallery({ user }) {
     try {
       const token = localStorage.getItem('token');
       
-      await axios.post('http://localhost:5000/api/bookings/book', {
+      await axios.post('https://carrent-backend.vercel.app/api/bookings/book', {
         carId: selectedCar._id,
         startDate: bookingForm.startDate,
         endDate: bookingForm.endDate
