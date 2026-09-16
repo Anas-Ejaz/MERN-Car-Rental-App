@@ -19,22 +19,18 @@
 // module.exports = upload;
 
 
+
+
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const multer = require('multer');
 
-// Configure Cloudinary with your environment variables
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET
-});
+// Cloudinary automatically reads process.env.CLOUDINARY_URL
 
-// Setup Cloudinary storage destination
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
-    folder: 'car-rental-fleet', // Name of the folder in your Cloudinary account
+    folder: 'car-rental-fleet',
     allowed_formats: ['jpg', 'png', 'jpeg', 'avif', 'webp']
   }
 });
