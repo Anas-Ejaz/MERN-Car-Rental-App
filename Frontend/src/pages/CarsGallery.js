@@ -106,7 +106,7 @@ export default function CarsGallery({ user }) {
         {filteredCars.map(car => (
           <div key={car._id} className="bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
             <div className="h-52 bg-gray-100 flex items-center justify-center relative p-4">
-              <img src={`https://carrent-backend.vercel.app${car.image}`} alt="" className="max-h-full object-contain" />
+              <img src={car.image.startsWith('http') ? car.image : `http://localhost:5000${car.image}`}  alt="" className="max-h-full object-contain" />
               
               <span className="absolute top-4 left-4 px-2 py-1 bg-neutral-800/80 backdrop-blur-xs text-[10px] text-white font-extrabold uppercase tracking-widest rounded">
                 {car.category || 'Standard'}
