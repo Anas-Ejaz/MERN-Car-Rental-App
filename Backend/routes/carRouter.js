@@ -16,7 +16,9 @@ router.get('/', async (req, res) => {
 router.post('/', verifyToken, verifyAdmin, upload.single('image'), async (req, res) => {
   try {
     const { brand, name, color, numberPlate, pricePerHour, category } = req.body;
-    const imagePath = req.file ? `../../Frontend/public/cars/${req.file.filename}` : '';
+    // const imagePath = req.file ? `/public/uploads/${req.file.filename}` : '';
+    
+    const imagePath = req.file ? req.file.path : '';
     
     const newCar = new Car({ 
       brand, 
@@ -51,8 +53,12 @@ router.put('/:id', verifyToken, verifyAdmin, upload.single('image'), async (req,
       updateFields.pricePerHour = Number(req.body.pricePerHour);
     }
     
+    // if (req.file) {
+    //   updateFields.image = `/public/uploads/${req.file.filename}`;
+    // }
+    
     if (req.file) {
-      updateFields.image = `../../Frontend/public/cars/${req.file.filename}`;
+      updateFields.image = req.file.path; // Uses the Cloudinary URL
     }
 
     if (updateFields.status === 'available') {
