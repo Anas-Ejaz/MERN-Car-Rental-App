@@ -68,9 +68,3 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-
-mongodb+srv://<anas>:<anas_64>@cluster0.krigj3i.mongodb.net/?appName=Cluster0
-
-
-mongodb+srv://<anas>:<anas_64>@cluster0.krigj3i.mongodb.net/CarRent?retryWrites=true&w=majority&appName=Cluster0
